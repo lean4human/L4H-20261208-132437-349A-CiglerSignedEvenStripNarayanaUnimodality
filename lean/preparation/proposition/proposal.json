@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be integers with $m\\ge 1$ and $n\\ge 0$.",
+      "id": "even-strip-domain",
+      "lean_fragment": "∀ m n : ℕ, 1 ≤ m → RowUnimodal (rowCoeff m n) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A strip Dyck path of semilength $n+1$ runs from $(0,0)$ to $(2(n+1),0)$ using steps $(1,1)$ and $(1,-1)$, with all heights in $0\\le y\\le 2m$.",
+      "id": "strip-paths",
+      "lean_fragment": "(∀ k ≤ p.length, 0 ≤ heightAfter p k ∧ heightAfter p k ≤ h) ∧ heightAfter p p.length = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight of a down-step arriving at height $k$ is the $k$-th term of the periodic sequence $(1,t,-1,-t,1,t,-1,-t,\\ldots)$ indexed from $0$.",
+      "id": "arrival-weights",
+      "lean_fragment": "if k % 4 = 0 then 1 else if k % 4 = 1 then X else if k % 4 = 2 then -1 else -X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le j\\le n$, put $a_j=[t^j]c_{n+1}^{(2m)}(t)$, keeping every coefficient in this range, including zeros.",
+      "id": "coefficient-row",
+      "lean_fragment": "(stripSum tauMinus (2 * m) (n + 1)).coeff j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there always exist an integer $p$ with $0\\le p\\le n$ such that $a_j\\le a_{j+1}$ for $0\\le j<p$ and $a_{j+1}\\le a_j$ for $p\\le j<n$?",
+      "id": "weak-unimodality",
+      "lean_fragment": "∃ p : ℕ, p ≤ n ∧\n    (∀ j : ℕ, j < p → a j ≤ a (j + 1)) ∧\n    (∀ j : ℕ, p ≤ j → j < n → a (j + 1) ≤ a j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa5606be8a8391b68f11d794c7a8d41ade716098",
+  "reading": {
+    "en": {
+      "contribution": "The proposition isolates the signed weak unimodality assertion in Cigler’s observation, over every positive half-height and every complete row of nonnegative index.",
+      "credit": "Johann Cigler posed the coefficient question in arXiv:2608.03363v1 and retained it in v2. His formulas cover height two and his recurrence gives the height-four case. TrureTuring proved the separately numbered expansion identities.",
+      "motivation": "Determine whether the signed cancellation in bounded Dyck path weights preserves a single peak in each coefficient row at every even strip height.",
+      "statement": "For $0\\le j\\le n$, put $a_j=[t^j]c_{n+1}^{(2m)}(t)$, keeping every coefficient in this range, including zeros. Is the row $(a_0,\\ldots,a_n)$ weakly unimodal for every $m\\ge 1$ and $n\\ge 0$? That is, does there always exist an integer $p$ with $0\\le p\\le n$ such that $a_j\\le a_{j+1}$ for $0\\le j<p$ and $a_{j+1}\\le a_j$ for $p\\le j<n$?",
+      "title": "Cigler’s Unimodality Question for Signed Narayana Coefficients in Even Strips"
+    },
+    "zh": {
+      "contribution": "命题刻画 Cigler 所提出的带符号系数行弱单峰性，覆盖每个正半高度及每个非负行号的完整系数行。",
+      "credit": "Johann Cigler 在 arXiv:2608.03363v1 中提出系数行问题，v2 保留了这一提问。原文给出高度二的公式和高度四的递推。TrureTuring 证明了另有编号的展开恒等式。",
+      "motivation": "考察偶数高度条带内的 Dyck 路径带符号求和后，各系数行是否仍有单峰结构。",
+      "statement": "对 $0\\le j\\le n$，令 $a_j=[t^j]c_{n+1}^{(2m)}(t)$，保留该范围内的全部系数，包括零系数。对每个 $m\\ge 1$ 和 $n\\ge 0$，系数行 $(a_0,\\ldots,a_n)$ 是否弱单峰？也就是，是否总存在整数 $p$ 满足 $0\\le p\\le n$，使得 $0\\le j<p$ 时 $a_j\\le a_{j+1}$，且 $p\\le j<n$ 时 $a_{j+1}\\le a_j$？",
+      "title": "Cigler 关于偶数高度条带中带符号 Narayana 系数行单峰性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-132437-349A-CiglerSignedEvenStripNarayanaUnimodality",
+  "review_scope": {
+    "boundary_cases": "The path may reach height 2m and must finish at height zero. The first row has the sole entry one and admits peak zero. A plateau is allowed, as are peaks at either endpoint, and interior zero coefficients participate in all adjacent comparisons.",
+    "correspondence": {
+      "conclusion": "For every such pair, there is an index from zero through n at which the signed integer row can turn from weak increase to weak decrease.",
+      "correspondence": "The frozen English manuscript, the published Chinese translation and the Lean target agree on the closed strip, signed arrival weights, semilength shift, complete coefficient range and weak comparisons.",
+      "definitions": "A closed-strip Dyck path is a Boolean step word of even length beginning and ending at height zero. The product assigns one to up-steps and assigns 1, X, −1 or −X by down-step arrival height modulo four. The summed polynomial supplies every coefficient from zero through n.",
+      "hypotheses": "The physical strip height is 2m with m a positive integer. The row parameter n is a nonnegative integer and its paths have semilength n plus one.",
+      "reviewer": "site-review-UtYSZ-xQW40NsNzY94TgEenlO6lJUWUojpBTfzTMxuk",
+      "scope": "The target covers the signed unimodality component of the unnumbered observation. The ordinary row and palindromy components and the separately displayed expansions are independent statements.",
+      "source_statement": "Cigler’s v2 §4 p. 20 suggests unimodality of both even-strip triangles immediately before Conjecture 3. The signed triangle is the lower-case c row from Eq. (75) on p. 16. The same observation occurs in v1 §4 p. 17 before Conjecture 2."
+    },
+    "dependencies": "The signed strip model follows from v2 §1 and Eqs. (35)–(36), and Eq. (75) supplies the coefficient convention. The fixed TrureTuring expansion has a definitionally equal signed polynomial and supplies the two expansions with their exact original scope.",
+    "domains": "Parameters and indices are natural numbers with m ≥ 1. Path heights are integers, signed path weights lie in the integer polynomial ring, and row comparisons use the integer order.",
+    "nonvacuity": "At every allowed m and n, repeating UD gives a strip path of the required semilength, and every row contains its index zero. The minimum height two yields the binomial row (1+t)^n.",
+    "preparer": "site-publication-fa5606be8a8391b68f11d794c7a8d41ade716098",
+    "reviewer": "site-review-UtYSZ-xQW40NsNzY94TgEenlO6lJUWUojpBTfzTMxuk",
+    "source_sha256": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681",
+    "target_digest": "2607181dfd7c90d714597492fbd1ca5ae5d389c416e1e9b86ea1329d1427726d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§4, p. 20, the sentence immediately before Conjecture 3. Equation (75), p. 16, defines the rows.",
+    "path": "README.md",
+    "prior_credit": "Cigler suggested unimodality of the signed even-strip rows in arXiv v1 and retained the suggestion in v2. He gives the height-two formula and states unimodality at height four. TrureTuring establishes the full polynomial expansion, whose alternating scalars leave the general signed row inequalities to be established.",
+    "revision": "fa5606be8a8391b68f11d794c7a8d41ade716098",
+    "sha256": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681"
+  },
+  "source_digest": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681",
+  "sources": {
+    "README.md": {
+      "sha256": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basic\n\nopen Polynomial\n\n/-- The height after the first `k` steps of `p`. -/\ndef CiglerSignedEvenStrip.heightAfter (p : List Bool) (k : ℕ) : ℤ :=\n  ((p.take k).map fun b => if b then (1 : ℤ) else -1).sum\n\nopen CiglerSignedEvenStrip\n\n/-- `p` is a Dyck path in the strip `0 ≤ y ≤ h`: every prefix height lies in `[0, h]` and the\n    path ends at height `0`. -/\ndef CiglerSignedEvenStrip.IsStripDyck (h : ℕ) (p : List Bool) : Prop :=\n  (∀ k ≤ p.length, 0 ≤ heightAfter p k ∧ heightAfter p k ≤ h) ∧ heightAfter p p.length = 0\n\n/-- The weight of `p`: the product, over its down-steps, of `τ` at the height reached. -/\nnoncomputable def CiglerSignedEvenStrip.weight (τ : ℕ → ℤ[X]) (p : List Bool) : ℤ[X] :=\n  ((List.range p.length).map fun i =>\n    if p.getD i true then 1 else τ (heightAfter p (i + 1)).toNat).prod\n\nopen Classical in\n/-- The weighted sum of the Dyck paths of semilength `n` in the strip of height `h`. -/\nnoncomputable def CiglerSignedEvenStrip.stripSum (τ : ℕ → ℤ[X]) (h n : ℕ) : ℤ[X] :=\n  ∑ f : Fin (2 * n) → Bool, if IsStripDyck h (List.ofFn f) then weight τ (List.ofFn f) else 0\n\n/-- The `q = -1` weights `τ = (1, t, -1, -t, 1, t, -1, -t, …)`. -/\nnoncomputable def CiglerSignedEvenStrip.tauMinus (k : ℕ) : ℤ[X] :=\n  if k % 4 = 0 then 1 else if k % 4 = 1 then X else if k % 4 = 2 then -1 else -X\n\n/-- The coefficient at index `j` in the row of `c_{n+1}^{(2m)}`. -/\nnoncomputable def CiglerSignedEvenStrip.rowCoeff (m n j : ℕ) : ℤ :=\n  (stripSum tauMinus (2 * m) (n + 1)).coeff j\n\n/-- Weak unimodality on the full row indexed from zero through `n`. -/\ndef CiglerSignedEvenStrip.RowUnimodal (a : ℕ → ℤ) (n : ℕ) : Prop :=\n  ∃ p : ℕ, p ≤ n ∧\n    (∀ j : ℕ, j < p → a j ≤ a (j + 1)) ∧\n    (∀ j : ℕ, p ≤ j → j < n → a (j + 1) ≤ a j)\n\n/-- Signed row unimodality suggested in Cigler, arXiv:2608.03363v2, §4, p. 20. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → RowUnimodal (rowCoeff m n) n\n",
+    "state": "preparing",
+    "target_digest": "2607181dfd7c90d714597492fbd1ca5ae5d389c416e1e9b86ea1329d1427726d"
+  },
+  "target_id": "proposition"
+}
