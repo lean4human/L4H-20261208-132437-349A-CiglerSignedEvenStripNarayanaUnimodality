@@ -24,6 +24,30 @@
           "value": "这个问题考察对路径权重作带符号求和后，在每个偶数条带高度下，各系数行是否仍呈单峰。"
         }
       },
+      "review": {
+        "boundary_cases": "The path may reach height 2m and must finish at height zero. The first row has the sole entry one and admits peak zero. A plateau is allowed, as are peaks at either endpoint, and interior zero coefficients participate in all adjacent comparisons.",
+        "correspondence": {
+          "conclusion": "For every such pair, there is an index from zero through n at which the signed integer row can turn from weak increase to weak decrease.",
+          "correspondence": "The frozen English manuscript, the published Chinese translation and the Lean target agree on the closed strip, signed arrival weights, semilength shift, complete coefficient range and weak comparisons.",
+          "definitions": "A closed-strip Dyck path is a Boolean step word of even length beginning and ending at height zero. The product assigns one to up-steps and assigns 1, X, −1 or −X by down-step arrival height modulo four. The summed polynomial supplies every coefficient from zero through n.",
+          "hypotheses": "The physical strip height is 2m with m a positive integer. The row parameter n is a nonnegative integer and its paths have semilength n plus one.",
+          "reviewer": "site-review-UtYSZ-xQW40NsNzY94TgEenlO6lJUWUojpBTfzTMxuk",
+          "scope": "The target covers the signed unimodality component of the unnumbered observation. The ordinary row and palindromy components and the separately displayed expansions are independent statements.",
+          "source_statement": "Cigler’s v2 §4 p. 20 suggests unimodality of both even-strip triangles immediately before Conjecture 3. The signed triangle is the lower-case c row from Eq. (75) on p. 16. The same observation occurs in v1 §4 p. 17 before Conjecture 2."
+        },
+        "dependencies": "The signed strip model follows from v2 §1 and Eqs. (35)–(36), and Eq. (75) supplies the coefficient convention. The fixed TrureTuring expansion has a definitionally equal signed polynomial and supplies the two expansions with their exact original scope.",
+        "domains": "Parameters and indices are natural numbers with m ≥ 1. Path heights are integers, signed path weights lie in the integer polynomial ring, and row comparisons use the integer order.",
+        "evidence": {
+          "audit_sha256": "a10d701a7ef5b86f47fc055b10f7cd559d93c14d0fcb7cf0de729255c2d03301",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26b5de92bddda154e8bdb49845977962d9c2d4c6af25333d723b72c779693121"
+        },
+        "nonvacuity": "At every allowed m and n, repeating UD gives a strip path of the required semilength, and every row contains its index zero. The minimum height two yields the binomial row (1+t)^n.",
+        "preparer": "site-publication-fa5606be8a8391b68f11d794c7a8d41ade716098",
+        "reviewer": "site-review-UtYSZ-xQW40NsNzY94TgEenlO6lJUWUojpBTfzTMxuk",
+        "source_sha256": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681",
+        "target_digest": "2607181dfd7c90d714597492fbd1ca5ae5d389c416e1e9b86ea1329d1427726d"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "fa5606be8a8391b68f11d794c7a8d41ade716098",
         "sha256": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2607181dfd7c90d714597492fbd1ca5ae5d389c416e1e9b86ea1329d1427726d"
     }
   }
