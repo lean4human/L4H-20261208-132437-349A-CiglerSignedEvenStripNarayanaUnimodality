@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-132437-349A-CiglerSignedEvenStripNarayanaUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $0\\le j\\le n$, put $a_j=[t^j]c_{n+1}^{(2m)}(t)$, keeping every coefficient in this range, including zeros. Is the row $(a_0,\\ldots,a_n)$ weakly unimodal for every $m\\ge 1$ and $n\\ge 0$? That is, does there always exist an integer $p$ with $0\\le p\\le n$ such that $a_j\\le a_{j+1}$ for $0\\le j<p$ and $a_{j+1}\\le a_j$ for $p\\le j<n$?",
+          "title": "Cigler’s Unimodality Question for Signed Narayana Coefficients in Even Strips",
+          "value": "The question asks whether the signed path sums retain a single peak in each coefficient row at every even strip height."
+        },
+        "zh": {
+          "statement": "对 $0\\le j\\le n$，令 $a_j=[t^j]c_{n+1}^{(2m)}(t)$，保留该范围内的全部系数，包括零系数。对每个 $m\\ge 1$ 和 $n\\ge 0$，系数行 $(a_0,\\ldots,a_n)$ 是否弱单峰？也就是，是否总存在整数 $p$ 满足 $0\\le p\\le n$，使得 $0\\le j<p$ 时 $a_j\\le a_{j+1}$，且 $p\\le j<n$ 时 $a_{j+1}\\le a_j$？",
+          "title": "Cigler 关于偶数高度条带中带符号 Narayana 系数行单峰性的问题",
+          "value": "这个问题考察对路径权重作带符号求和后，在每个偶数条带高度下，各系数行是否仍呈单峰。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§4, p. 20, the sentence immediately before Conjecture 3. Equation (75), p. 16, defines the rows.",
+        "path": "README.md",
+        "prior_credit": "Cigler suggested unimodality of the signed even-strip rows in arXiv v1 and retained the suggestion in v2. He gives the height-two formula and states unimodality at height four. TrureTuring establishes the full polynomial expansion, whose alternating scalars leave the general signed row inequalities to be established.",
+        "revision": "fa5606be8a8391b68f11d794c7a8d41ade716098",
+        "sha256": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681"
+      },
+      "state": "preparing",
+      "target_digest": "2607181dfd7c90d714597492fbd1ca5ae5d389c416e1e9b86ea1329d1427726d"
+    }
+  }
 }
