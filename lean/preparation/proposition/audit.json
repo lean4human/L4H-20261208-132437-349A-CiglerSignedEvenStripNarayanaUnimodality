@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest height is two when m is one. Row n equal to zero corresponds to paths of semilength one.",
+      "clause": "even-strip-domain",
+      "conclusion": "Each admissible pair determines a signed coefficient row with a weak unimodality assertion.",
+      "definitions": "The Lean parameter m is half the strip height and n is the index of the row of length n plus one.",
+      "dependencies": "Section 4 gives the degree-n rows for strip heights at least two and the p. 20 observation specializes to even heights.",
+      "hypotheses": "The natural number type enforces n at least zero and the implication restricts m to at least one.",
+      "nonvacuity": "At every pair there is an admissible path obtained by repeating an up-step followed by a down-step n plus one times.",
+      "quantifiers": "All positive integers m and all nonnegative integers n are quantified independently.",
+      "scope_and_credit": "Johann Cigler presented the even-strip question in arXiv v1, §4 p. 17 and retained it in v2, §4 p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix is at zero. A prefix reaching the strip ceiling is admissible, and the final prefix must return to zero.",
+      "clause": "strip-paths",
+      "conclusion": "The test selects exactly the Dyck paths of the specified length inside the closed strip.",
+      "definitions": "A true step increases height by one and a false step decreases height by one. The horizontal coordinate is the prefix length.",
+      "dependencies": "Cigler’s v2 §1 p. 2 defines paths and closed strip bounds, and Eq. (75) specifies the shift from n to n plus one.",
+      "hypotheses": "A valid sequence has all integer prefix heights between zero and h inclusively and final prefix height zero. The target uses h equal to twice m.",
+      "nonvacuity": "A sequence alternating true and false gives a valid path for every target height and semilength.",
+      "quantifiers": "The finite sum enumerates all Boolean sequences of length twice the semilength. The test constrains all prefixes through the full length.",
+      "scope_and_credit": "The path convention and strip bound are Cigler’s. The Lean sequence records each direction word once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A down-step arriving at zero contributes one. Arrivals at one, two and three contribute X, minus one and minus X respectively.",
+      "clause": "arrival-weights",
+      "conclusion": "The path product has the exact sign and power of t prescribed by the signed weight sequence.",
+      "definitions": "The indeterminate X denotes t. The prefix ending at index i plus one yields the arrival height of step i and is nonnegative on accepted paths.",
+      "dependencies": "Section 1 p. 2 defines weights by arrival height and Eqs. (35)–(36), pp. 6–7, define the signed specialization.",
+      "hypotheses": "The finite sum filters for valid strip paths before applying the weight product. This guarantees that converting an arrival height to a natural number preserves it.",
+      "nonvacuity": "The alternating up-down path has weight one and uses the arrival-height-zero rule at every down-step.",
+      "quantifiers": "Every down-step uses the residue of its arrival height modulo four. Every up-step contributes one.",
+      "scope_and_credit": "Johann Cigler uses these signed weights to represent the q equals minus one specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at zero and at n both belong to the row. At n equal to zero the row contains just the constant coefficient.",
+      "clause": "coefficient-row",
+      "conclusion": "The target reads the signed coefficient in the same row and column as Eq. (75). Zero coefficients remain entries.",
+      "definitions": "The coefficient is taken in the integer polynomial ring after summing all valid paths in the even strip with the signed weights.",
+      "dependencies": "Equation (75), p. 16, defines the rows. A nonempty Dyck path ends with arrival height zero, giving degree at most n with n plus one down-steps.",
+      "hypotheses": "The strip height is twice m and the semilength is n plus one. The coefficient function accepts any index and the row test restricts the comparisons to the prescribed range.",
+      "nonvacuity": "At least the index zero is available for every row. In the one-step-pair case the only legal path is UD with weight one.",
+      "quantifiers": "For each admissible pair the row contains every natural index from zero to n inclusive.",
+      "scope_and_credit": "Cigler defined both strips’ coefficient triangles. This clause implements his lower-case signed polynomial family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p equal to zero only the decreasing half applies, at p equal to n only the increasing half applies, and at n equal to zero the choice p equal to zero suffices.",
+      "clause": "weak-unimodality",
+      "conclusion": "There is a row position with nondecreasing coefficients up to it and nonincreasing coefficients thereafter. Equal consecutive coefficients are allowed.",
+      "definitions": "The ordered entries are the signed integer coefficients of the entire row, and the two inequalities express weak increase followed by weak decrease.",
+      "dependencies": "The p. 20 sentence asserts unimodality of the two triangles in this context. Eq. (75) gives the finite row over which the adjacent comparisons run.",
+      "hypotheses": "The chosen p lies in the row because it is a natural number at most n. Below p the index j plus one is at most p, and after p it is at most n.",
+      "nonvacuity": "The singleton row is covered for every allowed height. The row of degree one admits an endpoint peak according to the order of its two entries.",
+      "quantifiers": "Each pair m and n may choose its own peak index. The two comparisons cover every natural adjacent index below n.",
+      "scope_and_credit": "The signed unimodality component is due to Johann Cigler. The same sentence also suggests ordinary unimodality and both palindromy assertions, whose mathematical consequences can be read from the related expansions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26b5de92bddda154e8bdb49845977962d9c2d4c6af25333d723b72c779693121",
+  "repository": "lean4human/L4H-20261208-132437-349A-CiglerSignedEvenStripNarayanaUnimodality",
+  "reviewer_operation": "site-review-UtYSZ-xQW40NsNzY94TgEenlO6lJUWUojpBTfzTMxuk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Johann Cigler’s arXiv v2 directly against v1. In §4 p. 20 the author says that computations suggest unimodality and palindromy of both triangles. Equation (75) fixes the signed triangle as the coefficients of c at semilength n plus one, with all indices zero through n. The preceding degree statement for heights at least two and the specialization to height 2m give m at least one and n at least zero. Section 1 gives the closed-strip prefix and endpoint restrictions and weights a down-step by its arrival height. Equations (35) and (36) give the signed cycle of four weights. The Lean sum, coefficient projection and adjacent inequalities implement that signed unimodality component at the indicated full range. The original v1 observation is credited to Johann Cigler. The numbered expansion result of TrureTuring has alternating signed scalars, leaving the general signed adjacent differences to be established.",
+  "source_digest": "a0356c2442defcfe61c80ef7d42cb0c1df1fd7ff7d7c3ee85089d8d2f65c2681",
+  "target_id": "proposition"
+}
